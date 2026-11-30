@@ -24,6 +24,11 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(text + "\n")
+    # Read-back: the file the judge sees must be exactly the line we meant.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    assert written == text + "\n", "entry.txt read-back mismatch"
+    assert 1 <= len(written.rstrip("\n")) <= 199
     print(f"wrote {len(text)} chars to {path}")
 
 
